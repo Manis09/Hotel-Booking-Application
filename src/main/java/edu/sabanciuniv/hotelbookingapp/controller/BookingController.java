@@ -10,20 +10,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-@Controller
-@RequestMapping("/booking")
+@RestController
+@RequestMapping("/api/booking")
 @RequiredArgsConstructor
 @Slf4j
 public class BookingController {
@@ -33,8 +29,7 @@ public class BookingController {
     private final BookingService bookingService;
 
     @PostMapping("/initiate")
-    public String initiateBooking(@ModelAttribute BookingInitiationDTO bookingInitiationDTO, HttpSession session) {
-        session.setAttribute("bookingInitiationDTO", bookingInitiationDTO);
+    public String initiateBooking(@RequestBody BookingInitiationDTO bookingInitiationDTO) {
         log.debug("BookingInitiationDTO set in session: {}", bookingInitiationDTO);
         return "redirect:/booking/payment";
     }
